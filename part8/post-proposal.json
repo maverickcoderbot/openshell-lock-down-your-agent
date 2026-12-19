@@ -1,0 +1,23 @@
+{
+  "intent_summary": "I need to POST data to httpbin.org with my API key.",
+  "operations": [
+    {
+      "addRule": {
+        "ruleName": "httpbin_post",
+        "rule": {
+          "name": "httpbin_post",
+          "endpoints": [
+            {
+              "host": "httpbin.org",
+              "port": 443,
+              "protocol": "rest",
+              "enforcement": "enforce",
+              "rules": [ { "allow": { "method": "POST", "path": "/post" } } ]
+            }
+          ],
+          "binaries": [ { "path": "/usr/bin/curl" } ]
+        }
+      }
+    }
+  ]
+}

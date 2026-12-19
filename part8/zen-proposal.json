@@ -1,0 +1,23 @@
+{
+  "intent_summary": "Read the GitHub zen quote with curl. Only GET /zen.",
+  "operations": [
+    {
+      "addRule": {
+        "ruleName": "github_zen_read",
+        "rule": {
+          "name": "github_zen_read",
+          "endpoints": [
+            {
+              "host": "api.github.com",
+              "port": 443,
+              "protocol": "rest",
+              "enforcement": "enforce",
+              "rules": [ { "allow": { "method": "GET", "path": "/zen" } } ]
+            }
+          ],
+          "binaries": [ { "path": "/usr/bin/curl" } ]
+        }
+      }
+    }
+  ]
+}

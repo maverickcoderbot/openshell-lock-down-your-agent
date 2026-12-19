@@ -1,0 +1,17 @@
+id: echo-demo
+display_name: Echo demo (httpbin.org)
+credentials:
+  - name: api_key
+    env_vars: [DEMO_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: Authorization
+discovery:
+  credentials: [api_key]
+endpoints:
+  - host: httpbin.org
+    port: 443
+    protocol: rest
+    access: read-only
+    enforcement: enforce
+binaries: [/usr/bin/curl]
