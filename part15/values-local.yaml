@@ -1,0 +1,8 @@
+# Local evaluation ONLY (kind cluster on one PC, reached through kubectl port-forward).
+# The docs call allow_unauthenticated_users an "unsafe local-development ... escape hatch".
+# A shared cluster needs OIDC or a trusted access proxy instead (docs: kubernetes/access-control).
+gatewayConfig:
+  openshell.gateway.auth:
+    allow_unauthenticated_users: true
+server:
+  telemetryEnabled: false

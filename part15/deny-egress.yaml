@@ -1,0 +1,9 @@
+# Test: does this cluster's network plugin (CNI) actually enforce NetworkPolicy?
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-egress
+  namespace: np-test
+spec:
+  podSelector: {}
+  policyTypes: [Egress]

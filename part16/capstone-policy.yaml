@@ -1,0 +1,22 @@
+# Part 16: everything from the series, for one agent.
+version: 1
+filesystem_policy:            # Part 5: only these folders
+  include_workdir: false      # name /sandbox ourselves, so the prover can check it (Part 9)
+  read_only: [/usr, /lib, /etc, /app, /proc]
+  read_write: [/tmp, /sandbox]
+landlock:
+  compatibility: hard_requirement
+process:                      # Part 5: never root (the image's default user is root)
+  run_as_user: "1000"
+  run_as_group: "1000"
+network_policies:             # Parts 3-4: one door, and only for Python
+  local_model:
+    endpoints:
+      - host: host.openshell.internal
+        port: 11500
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: POST, path: /api/chat }
+    binaries:
+      - path: /usr/local/bin/python3.15

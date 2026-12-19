@@ -1,0 +1,30 @@
+# The most this agent may ever get: our local model, never the internet, never root.
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /lib, /etc, /app, /proc, /var/log, /dev/urandom]   # incl. baseline paths OpenShell adds
+  read_write: [/tmp, /sandbox, /dev/null]
+landlock:
+  compatibility: hard_requirement
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+network_policies:
+  local_model:
+    endpoints:
+      - host: host.openshell.internal
+        port: 11500
+        protocol: rest
+        enforcement: enforce
+        access: read-write
+    binaries:
+      - path: /usr/local/bin/python3.15
+  demo_key_read:                # the provider's own rule (Part 6): read-only, httpbin only
+    endpoints:
+      - host: httpbin.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/bin/curl
