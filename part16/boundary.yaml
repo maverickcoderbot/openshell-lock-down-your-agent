@@ -1,4 +1,4 @@
-# The most this agent may ever get: our local model, never the internet, never root.
+# The most this agent may ever get: our local model, plus the demo key's test site (read-only); never root.
 version: 1
 filesystem_policy:
   include_workdir: false
